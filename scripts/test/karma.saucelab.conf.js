@@ -70,8 +70,7 @@ const browsers = {
   SL_firefox: {
     base: 'SauceLabs',
     browserName: 'firefox',
-    // Specify version < 90, as there is an issue with `moz:debuggerAddress` capability.
-    version: '89',
+    version: 'latest',
     platform: 'Windows 10',
   },
 };
