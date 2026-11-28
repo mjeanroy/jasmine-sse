@@ -41,3 +41,9 @@ updates:
       # karma-jasmine-html-reporter requires jasmine >= 4
       - dependency-name: karma-jasmine-html-reporter
         update-types: ["version-update:semver-major"]
+      # Babel 8 is blocked by karma-babel-preprocessor, which calls the synchronous
+      # `babel.transform()` removed in Babel 8 (and declares a peer dependency on @babel/core 7).
+      # It must be replaced by @rollup/plugin-babel in the Karma rollup preprocessor, but
+      # @rollup/plugin-babel does not officially support Babel 8 yet (peer dependency on @babel/core ^7).
+      - dependency-name: "@babel/*"
+        update-types: ["version-update:semver-major"]
